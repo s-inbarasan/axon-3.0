@@ -148,17 +148,3 @@ Full Stack Developer | AI Enthusiast
 💡 Vision
 
 Build a secure, intelligent, and unified healthcare ecosystem where data empowers better decisions and saves lives.
-
-
----
-
-# 💥 Why This Version is Better
-
-✔ Clean spacing  
-✔ Proper code blocks  
-✔ ATS + GitHub friendly  
-✔ Easy to read  
-✔ Looks like top-tier repo  
-
-Just say:  
-**“Jarvis make it GitHub premium”** 🚀
