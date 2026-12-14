@@ -37,7 +37,7 @@ export function ConfigurationOverlay() {
 
   const handleSkip = () => {
     localStorage.setItem('skipConfigCheck', 'true');
-    setConfig({ gemini: true, supabaseUrl: true, supabaseAnonKey: true, axonEncryptionKey: true });
+    setConfig({ gemini: true, supabaseUrl: true, supabaseAnonKey: true });
   };
 
   const isConfigured = config && config.gemini && config.supabaseUrl && config.supabaseAnonKey;
