@@ -1,164 +1,153 @@
-# 🧠 Privacy-Preserving Patient Memory Layer
+<div align="center">
 
-> Healthcare data that follows the patient, not the hospital.
+# Axon 3.0
 
-A production-ready, full-stack healthcare web application that eliminates Electronic Health Record (EHR) fragmentation by creating a unified, privacy-first patient data layer powered by AI.
+**A patient-and-provider portal concept for organising health records and controlled access.**
 
----
+[Upstream project](https://github.com/Kathir-star/axon-3.0) · [This fork](https://github.com/s-inbarasan/axon-3.0)
 
-## 🌟 Overview
+</div>
 
-Modern healthcare systems suffer from:
-- Fragmented patient records
-- Lack of interoperability
-- Slow clinical decision-making
-
-This project introduces a **Patient Memory Layer** that:
-- Unifies patient health data
-- Enables secure sharing across providers
-- Uses AI to generate real-time clinical insights
-- Ensures complete patient control over data access
+> This repository is a fork of [Kathir-star/axon-3.0](https://github.com/Kathir-star/axon-3.0). The upstream project and its original author retain their attribution. This copy should not be presented as an independently authored product.
 
 ---
 
-## 🎯 Core Features
+## Project overview
 
-### 🔐 Privacy-First System
-- 6-digit **Doctor Access Code**
-- Consent-based data sharing
-- Temporary session-based access
-- Role-based authentication (Patient / Doctor)
+Axon is a healthcare application concept organised around patient-owned records and a separate provider-access flow. The current source includes patient-facing pages for a dashboard, record vault, access control, audit history, profile and AI insights, plus a doctor portal protected by role-aware route components.
 
-### 🧠 AI-Powered Intelligence
-- OCR extraction from reports (PDF/Image)
-- Structured JSON conversion
-- Longitudinal analysis across records
-- Generates:
-  - Chronic risk insights
-  - Medication history
-  - Treatment response patterns
+The application is a software project and prototype. It is **not a certified medical record system, a medical device, or a validated clinical decision-support product**.
 
-### 👥 Dual Portal Architecture
+## What the codebase contains
 
-#### 🟢 Patient Portal
-- Upload medical reports
-- View health timeline
-- Generate access codes
+### Patient portal
 
-#### 🔵 Doctor Portal
-- Enter access code
-- Access patient records
-- View AI-generated clinical summary
+- Patient dashboard.
+- Record vault interface.
+- Provider access controls.
+- Audit trail view.
+- Profile and account views.
+- AI insights page.
 
----
+### Provider portal
 
-## 🏗️ System Architecture
+- Separate doctor access route.
+- Role-aware protected routes.
+- Provider-facing access workflow.
+
+### Supporting application features
+
+- Supabase authentication context.
+- React Router route structure.
+- Database setup page.
+- Gemini-backed API endpoint.
+- Architecture overview page.
+
+The exact behaviour of data access, access-code expiry, audit logging and AI analysis depends on the current backend configuration and database policies. Review the implementation before using any of these flows with real records.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Routing | React Router |
+| Styling | Tailwind CSS |
+| Icons and notifications | Lucide React, React Hot Toast |
+| Backend integration | Supabase |
+| AI integration | Google GenAI SDK |
+| API server | Express |
+
+## Run locally
+
+### Requirements
+
+- Node.js
+- npm
+- A Supabase project for authentication and database-backed features
+- A Gemini API key for AI-backed functionality
+
+### Setup
+
+```bash
+git clone https://github.com/s-inbarasan/axon-3.0.git
+cd axon-3.0
+npm install
+```
+
+Create a local `.env` file based on [`.env.example`](./.env.example). Configure the Supabase values and the server-side Gemini key before testing integrations.
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+### Available scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Starts the Vite development server |
+| `npm run build` | Builds the frontend and bundles the Express API entry point |
+| `npm run preview` | Previews the Vite build |
+| `npm run lint` | Runs TypeScript validation |
+| `npm run clean` | Removes generated build output |
+
+## Repository structure
 
 ```text
-Frontend (React + Vite)
-        ↓
-Backend (Supabase Auth + PostgreSQL)
-        ↓
-Storage (Medical Reports - PDF/Image)
-        ↓
-AI Layer (Gemini 1.5 Flash)
-        ↓
-Clinical Insights & Summary
-⚙️ Tech Stack
-Frontend
-React (Vite)
-Tailwind CSS
-TypeScript
-Lucide Icons
-Backend
-Supabase (Auth + PostgreSQL + Storage)
-AI Layer
-Gemini 1.5 Flash
-OCR Processing
-Data Structuring
-Longitudinal Analysis
-Deployment
-Vercel
-🔄 Workflow
-🟢 Patient Flow
-Login → Upload Reports → Store Securely → Save Metadata → Generate Access Code
-🔵 Doctor Flow
-Login → Enter Code → Validate → Fetch Data → AI Analysis → View Summary
-🔐 Privacy Gate (Core Innovation)
-Access only via patient-generated code
-Time-limited session access
-No direct database exposure
-Fully consent-driven sharing
-📊 Database Schema
-Users
-Patients
-Doctors
-Medical_Records
-Access_Tokens
-Audit_Logs
-🛡️ Security Measures
-End-to-End Encryption
-Role-Based Access Control (RBAC)
-Secure Cloud Storage
-Audit Logging
-HIPAA-ready architecture
-🚀 Getting Started
-Clone Repository
-git clone https://github.com/Kathir-star/axon-3.0.git
-cd axon-3.0
-Install Dependencies
-npm install
-Setup Environment Variables
+axon-3.0/
+├── api/
+│   └── index.ts            # Express API and Gemini endpoint
+├── src/
+│   ├── components/         # Navigation, protected routes and shared UI
+│   ├── context/            # Authentication context
+│   ├── lib/                # Supabase and shared helpers
+│   ├── pages/
+│   │   ├── patient/        # Patient dashboard, vault, access and audit pages
+│   │   └── doctor/         # Doctor portal
+│   ├── services/           # AI service integration
+│   ├── App.tsx             # Route composition
+│   └── types.ts            # Shared application types
+├── supabase/               # Database-related assets
+├── .env.example            # Local environment template
+├── server.ts               # Server entry point
+└── vite.config.ts
+```
 
-Create .env file:
+## Environment configuration
 
-VITE_SUPABASE_URL=your_url
-VITE_SUPABASE_ANON_KEY=your_key
-VITE_GEMINI_API_KEY=your_key
-Run Application
-npm run dev
-📈 Future Enhancements
-AI-based disease prediction
-Health score analytics dashboard
-Real-time alerts for abnormal reports
-Multi-hospital integration
-Insurance fraud detection
-🤝 Contribution
-# Fork the repository
-# Create a feature branch
-git checkout -b feature-name
+See [`.env.example`](./.env.example). Important:
 
-# Commit changes
-git commit -m "Add new feature"
+- `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are browser-exposed client configuration.
+- `GEMINI_API_KEY` should be kept server-side.
+- `VITE_AXON_ENCRYPTION_KEY` is browser-exposed by its prefix. Do not treat a value with this prefix as a secret encryption key. Review the implementation and deployment configuration before using it with real patient data.
 
-# Push to branch
-git push origin feature-name
+## Privacy, safety and limitations
 
-Submit a Pull Request 🚀
+Healthcare information is highly sensitive. Do not upload real patient records, medical reports, identity documents or personal health information to an unreviewed deployment.
 
-📜 License
+Before any real-world use, independently assess:
 
-MIT License
+- Supabase Row Level Security and storage policies.
+- Patient/doctor role enforcement on the server, not only in the UI.
+- Access-code generation, entropy, expiry and replay resistance.
+- Encryption and key management for uploaded records.
+- Audit-log integrity and access restrictions.
+- Data retention, deletion and backup procedures.
+- AI-generated summaries for accuracy, traceability and clinical safety.
 
-👨‍💻 Author
+Do not rely on the original README's claims of end-to-end encryption, HIPAA readiness or production readiness without an independent technical, legal and compliance assessment.
 
-Kathiravan V
-Full Stack Developer | AI Enthusiast
+## Fork attribution
 
-💡 Vision
+This repository is based on [Kathir-star/axon-3.0](https://github.com/Kathir-star/axon-3.0). Refer to the upstream project for original authorship, project history and licensing terms. This fork currently does not include a root `LICENSE` file, so do not assume that a particular open-source licence applies to this copy.
 
-Build a secure, intelligent, and unified healthcare ecosystem where data empowers better decisions and saves lives.
-
+See [FORK_NOTES.md](./FORK_NOTES.md) for the fork boundary and maintenance notes.
 
 ---
 
-# 💥 Why This Version is Better
+<div align="center">
 
-✔ Clean spacing  
-✔ Proper code blocks  
-✔ ATS + GitHub friendly  
-✔ Easy to read  
-✔ Looks like top-tier repo  
+Maintained as a fork by **Inbarasan**.
 
-Just say:  
-**“Jarvis make it GitHub premium”** 🚀
+</div>
