@@ -119,7 +119,7 @@ axon-3.0/
 See [`.env.example`](./.env.example). Important:
 
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are browser-exposed client configuration.
-- `GEMINI_API_KEY` should be kept server-side.
+- `GOOGLE_API_KEY` should be kept server-side and must never use a `VITE_` prefix.
 - The former `VITE_AXON_ENCRYPTION_KEY` was browser-exposed and the associated AES helper was unused by the patient-record flows. Both have been removed. No application-level encryption is currently implemented for patient data; do not use real patient records.
 
 ## Privacy, safety and limitations
