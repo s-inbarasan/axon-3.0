@@ -138,6 +138,13 @@ Before any real-world use, independently assess:
 
 Do not rely on the original README's claims of end-to-end encryption, HIPAA readiness or production readiness without an independent technical, legal and compliance assessment.
 
+## Project documentation
+
+- [Environment setup](./ENVIRONMENT.md)
+- [Architecture overview](./ARCHITECTURE.md)
+- [Security policy and limitations](./SECURITY.md)
+- [Fork notes and attribution](./FORK_NOTES.md)
+
 ## Fork attribution
 
 This repository is based on [Kathir-star/axon-3.0](https://github.com/Kathir-star/axon-3.0). Refer to the upstream project for original authorship, project history and licensing terms. This fork currently does not include a root `LICENSE` file, so do not assume that a particular open-source licence applies to this copy.
