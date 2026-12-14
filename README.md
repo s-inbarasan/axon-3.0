@@ -4,7 +4,7 @@
 
 **A patient-and-provider portal concept for organising health records and controlled access.**
 
-[Upstream project](https://github.com/Kathir-star/axon-3.0) · [This fork](https://github.com/s-inbarasan/axon-3.0)
+[Upstream project](https://github.com/Kathir-star/axon-3.0) · [This fork](https://github.com/s-inbarasan/axon-3.0) · [Portfolio](https://cook-inbarasan.vercel.app/)
 
 </div>
 
@@ -148,6 +148,8 @@ See [FORK_NOTES.md](./FORK_NOTES.md) for the fork boundary and maintenance notes
 
 <div align="center">
 
-Maintained as a fork by **Inbarasan**.
+Maintained as a fork by **Inbarasan** · [Portfolio](https://cook-inbarasan.vercel.app/)
+
+<a href="https://buymeacoffee.com/inbarasan"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48" /></a>
 
 </div>
