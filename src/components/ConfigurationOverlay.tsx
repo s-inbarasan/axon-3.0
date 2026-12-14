@@ -79,7 +79,7 @@ export function ConfigurationOverlay() {
                 icon={Cpu} 
                 label="Gemini AI (Google GenAI)" 
                 status={config?.gemini} 
-                vars={['GOOGLE_API_KEY']}
+                vars={['GOOGLE_API_KEY (server only)']}
               />            </div>
 
             <div className="bg-slate-800/50 rounded-xl p-4 w-full mb-8 text-left border border-slate-700">
