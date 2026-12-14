@@ -21,8 +21,7 @@ async function startServer() {
       GEMINI: !!process.env.GEMINI_API_KEY,
       VITE_GEMINI: !!process.env.VITE_GEMINI_API_KEY,
       SUPABASE_URL: !!process.env.VITE_SUPABASE_URL,
-      SUPABASE_ANON: !!process.env.VITE_SUPABASE_ANON_KEY,
-      AXON: !!process.env.VITE_AXON_ENCRYPTION_KEY
+      SUPABASE_ANON: !!process.env.VITE_SUPABASE_ANON_KEY
     });
     res.json({ 
       status: "ok", 
@@ -30,7 +29,6 @@ async function startServer() {
         gemini: !!(process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY),
         supabaseUrl: !!process.env.VITE_SUPABASE_URL,
         supabaseAnonKey: !!process.env.VITE_SUPABASE_ANON_KEY,
-        axonEncryptionKey: !!(process.env.VITE_AXON_ENCRYPTION_KEY || process.env.AXON_ENCRYPTION_KEY),
       }
     });
   });
