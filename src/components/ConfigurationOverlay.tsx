@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ShieldAlert, Key, Database, Cpu, ExternalLink, RefreshCcw } from 'lucide-react';
+import { ShieldAlert, Database, Cpu, ExternalLink, RefreshCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export function ConfigurationOverlay() {
@@ -26,7 +26,7 @@ export function ConfigurationOverlay() {
     // Check if configuration was previously skipped
     const wasSkipped = localStorage.getItem('skipConfigCheck') === 'true';
     if (wasSkipped) {
-      setConfig({ gemini: true, supabaseUrl: true, supabaseAnonKey: true, axonEncryptionKey: true });
+      setConfig({ gemini: true, supabaseUrl: true, supabaseAnonKey: true });
       return;
     }
     
@@ -40,7 +40,7 @@ export function ConfigurationOverlay() {
     setConfig({ gemini: true, supabaseUrl: true, supabaseAnonKey: true, axonEncryptionKey: true });
   };
 
-  const isConfigured = config && config.gemini && config.supabaseUrl && config.supabaseAnonKey && config.axonEncryptionKey;
+  const isConfigured = config && config.gemini && config.supabaseUrl && config.supabaseAnonKey;
 
   if (loading && !config) return null;
   if (isConfigured) return null;
@@ -80,14 +80,7 @@ export function ConfigurationOverlay() {
                 label="Gemini AI (Google GenAI)" 
                 status={config?.gemini} 
                 vars={['GOOGLE_API_KEY']}
-              />
-              <ConfigItem 
-                icon={Key} 
-                label="Axon Encryption Key" 
-                status={config?.axonEncryptionKey} 
-                vars={['VITE_AXON_ENCRYPTION_KEY']}
-              />
-            </div>
+              />            </div>
 
             <div className="bg-slate-800/50 rounded-xl p-4 w-full mb-8 text-left border border-slate-700">
               <div className="flex items-center gap-2 mb-2 text-sm font-medium text-slate-300">
