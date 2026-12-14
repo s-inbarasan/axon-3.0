@@ -120,7 +120,7 @@ See [`.env.example`](./.env.example). Important:
 
 - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are browser-exposed client configuration.
 - `GEMINI_API_KEY` should be kept server-side.
-- `VITE_AXON_ENCRYPTION_KEY` is browser-exposed by its prefix. Do not treat a value with this prefix as a secret encryption key. Review the implementation and deployment configuration before using it with real patient data.
+- `VITE_AXON_ENCRYPTION_KEY` is browser-exposed by its prefix. Do not treat a value with this prefix as a secret encryption key. The old client-side AES helper has been removed because its key was exposed to every browser and it was not used by the current patient-record data paths. No application-level encryption is currently implemented for patient data; do not use real patient records.
 
 ## Privacy, safety and limitations
 
