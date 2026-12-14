@@ -15,7 +15,7 @@ Do not publish credentials, personal health information or exploit details in a 
 - Access-code entropy, expiry, revocation and replay protection.
 - Implementing and independently reviewing server-side encryption at rest and key management before any real patient data is handled.
 - Audit-log integrity and tamper resistance.
-- Gemini request handling and removal of sensitive information.
+- Gemini request handling, authenticated AI proxy access and removal of sensitive information.
 - Data retention, deletion, backups and incident response.
 
-The previous `src/lib/encryption.ts` used a hard-coded fallback key and a `VITE_` key that would be exposed in the browser bundle. That helper was not referenced by the current patient-record data paths and has been removed. Axon does not currently implement application-level encryption for patient data. A client-side route guard is not an authorisation boundary. A UI label or database column name is not evidence of encryption. Do not claim HIPAA compliance or end-to-end encryption without a formal assessment and evidence.
+The previous `src/lib/encryption.ts` used a hard-coded fallback key and was not referenced by the current patient-record data paths; it has been removed. Axon does not currently implement application-level encryption for patient data. Gemini credentials are kept server-side, and the AI proxy validates the caller's Supabase access token and applies a per-user in-memory request limit. A client-side route guard is not an authorisation boundary. A UI label or database column name is not evidence of encryption. Do not claim HIPAA compliance or end-to-end encryption without a formal assessment and evidence.
