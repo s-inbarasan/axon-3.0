@@ -1,77 +1,52 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { Type } from "@google/genai";
+import { supabase } from "./supabase";
 
-// AXON Intelligence: Health Check & Proxy Bridge
-// For local or Vercel express deployment, we use backend to keep the key safe.
-// However, if deployed on a static node (like basic Vercel SPA) and a client key is available, use it.
-const useBackend = import.meta.env.VITE_GEMINI_API_KEY ? false : true;
-
+// All Gemini requests use the authenticated server endpoint. No provider key is read in the browser.
 export async function callAIApi(model: string, contents: any, config?: any, systemInstruction?: string) {
-  let finalModel = model;
+  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw new Error("Could not verify your sign-in session.");
+  if (!session?.access_token) throw new Error("Sign in before using AXON AI features.");
 
-  if (useBackend) {
-    const response = await fetch('/api/ai/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: finalModel, contents, config, systemInstruction })
-    });
-    
-    if (!response.ok) {
-      let errorMsg = `AI Request failed with status ${response.status}`;
-      const contentType = response.headers.get('content-type');
-      
-      if (contentType && contentType.includes('application/json')) {
-        try {
-          const errData = await response.json();
-          errorMsg = typeof errData.error === 'object' ? JSON.stringify(errData.error) : errData.error;
-        } catch (e) {
-          // Fallback if JSON parsing fails despite content-type
-        }
+  const response = await fetch("/api/ai/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${session.access_token}`
+    },
+    body: JSON.stringify({ model, contents, config, systemInstruction })
+  });
+
+  if (!response.ok) {
+    let errorMsg = `AI Request failed with status ${response.status}`;
+    const contentType = response.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+      try {
+        const errData = await response.json();
+        errorMsg = typeof errData.error === "object" ? JSON.stringify(errData.error) : (errData.error || errorMsg);
+      } catch { /* Keep the status-based fallback. */ }
+    } else {
+      const responseText = await response.text();
+      if (responseText.includes("<!doctype html>") || responseText.includes("<!DOCTYPE html>")) {
+        errorMsg = `Server returned an HTML error page (Status ${response.status}). The API route may be unavailable or misconfigured.`;
       } else {
-        // Handle non-JSON responses (like HTML error pages)
-        const text = await response.text();
-        if (text.includes('<!doctype html>') || text.includes('<!DOCTYPE html>')) {
-          errorMsg = `Server returned an HTML error page (Status ${response.status}). This usually means the API route was not found or the server is misconfigured.`;
-        } else {
-          errorMsg = text.substring(0, 200) || errorMsg;
-        }
+        errorMsg = responseText.substring(0, 200) || errorMsg;
       }
-      
-      if (errorMsg.includes("API_KEY_INVALID") || errorMsg.includes("API key not valid")) {
-        throw new Error("Invalid Gemini API Key. Please provide a valid API key in the project settings/secrets.");
-      }
-      
-      if (errorMsg.includes("quota") || errorMsg.includes("RESOURCE_EXHAUSTED") || errorMsg.includes("429")) {
-        throw new Error("QUOTA_EXCEEDED: The AXON clinical engine has reached its daily processing limit (20 requests/day). This is a safety protocol for the free tier. Please try again in 24 hours.");
-      }
-      
-      throw new Error(errorMsg);
     }
-    
-    const contentType = response.headers.get('content-type');
-    if (!contentType || !contentType.includes('application/json')) {
-      const text = await response.text();
-      throw new Error(`Expected JSON response but received ${contentType || 'unknown'}. Content: ${text.substring(0, 100)}...`);
+    if (errorMsg.includes("API_KEY_INVALID") || errorMsg.includes("API key not valid")) {
+      throw new Error("The server-side Gemini API key is invalid. Check the deployment environment.");
     }
-
-    const data = await response.json();
-    return data;
-  } else {
-    // Legacy client-side call (keeping for reference if backend fails)
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      throw new Error("Missing AI API Key. Please provide VITE_GEMINI_API_KEY for Vercel SPA deployment.");
+    if (errorMsg.includes("quota") || errorMsg.includes("RESOURCE_EXHAUSTED") || errorMsg.includes("429")) {
+      throw new Error("The Gemini provider quota has been reached. Try again later.");
     }
-    const ai = new GoogleGenAI({ apiKey: apiKey as string });
-    const response = await ai.models.generateContent({
-      model: finalModel,
-      contents,
-      config: {
-        ...config,
-        systemInstruction
-      }
-    });
-    return response;
+    throw new Error(errorMsg);
   }
+
+  const contentType = response.headers.get("content-type");
+  if (!contentType || !contentType.includes("application/json")) {
+    const responseText = await response.text();
+    throw new Error(`Expected JSON response but received ${contentType || "unknown"}. Content: ${responseText.substring(0, 100)}...`);
+  }
+  return response.json();
 }
 
 /**
